@@ -1,0 +1,27 @@
+{
+  "name": "ftrace-web",
+  "private": true,
+  "type": "module",
+  "description": "Web demo of ftrace, running on Linux in v86",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "third-party": "THIRD_PARTY_WRITE=1 vite build"
+  },
+  "dependencies": {
+    "v86": "0.5.476"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

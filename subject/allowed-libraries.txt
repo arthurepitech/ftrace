@@ -1,0 +1,5 @@
+# What the subject (B-PSU-400 ftrace, edition 3) allows, read by ci/check_subject.py and the
+# site. "The following libraries are allowed: libc, libelf, libm." One library per line.
+libc.so.6
+libelf.so.1
+libm.so.6

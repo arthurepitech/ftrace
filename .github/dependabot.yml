@@ -1,0 +1,29 @@
+# A 7 day cooldown: a freshly published version (the usual window of a compromised release) is
+# never adopted the day it comes out.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      web:
+        patterns: ['*']
+    ignore:
+      # Its WebAssembly half is built from the same commit (web/guest/build-v86.sh): both move
+      # together, by hand.
+      - dependency-name: v86
+  - package-ecosystem: github-actions
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker
+    directory: /web/guest
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: monthly

@@ -1,0 +1,10 @@
+# The upstream sources of what the page ships: file, SHA-256 sum, URL. build.sh
+# builds the guest from the first ones; v86 is built from its commit by
+# build-v86.sh, and its BIOS images come from SeaBIOS (v86/bios/seabios.config).
+# The release job publishes all of them, checked, with the scripts of this
+# folder (fetch-sources.sh): the corresponding sources of THIRD-PARTY.md.
+linux-6.1.193.tar.xz e47276bbbc8aa191c5421ff2f6e0da87e25073042bc242e4afb1e53ab4ddcd80 https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.193.tar.xz
+musl-1.2.5.tar.gz a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4 https://musl.libc.org/releases/musl-1.2.5.tar.gz
+busybox-1.36.1.tar.bz2 b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314 https://busybox.net/downloads/busybox-1.36.1.tar.bz2
+v86-9457e7a2f6890f3133bb6ac0f749e588f63c4c36.tar.gz 20ac9c6f45466180b392dbe05ebfe4b676584cf04a8633f2f1d150fc4178a8e0 https://github.com/copy/v86/archive/9457e7a2f6890f3133bb6ac0f749e588f63c4c36.tar.gz
+seabios-1.16.2.tar.gz efa8d529442ad168056f94ac6666b1b3543c62ff7af6d9e020561f4d0e32f959 https://www.seabios.org/downloads/seabios-1.16.2.tar.gz
