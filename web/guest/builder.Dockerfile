@@ -1,5 +1,5 @@
 # Cross toolchain for the i386 guest: Linux, musl, busybox, strace 6.1, the tools and samples.
-FROM debian:bookworm-20251117@sha256:3d957cd5e0693cf44cbb65aa43033fb701443df6b0afa4dcc9293c9bb7a258f9
+FROM debian:bookworm-20261123@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
 # The base image is pinned by digest; Debian stable only ships fixes on top of it.
 # hadolint ignore=DL3008
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
