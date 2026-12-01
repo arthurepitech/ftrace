@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ftrace: follow every function a program calls, in your browser</title>
+    <meta name="description" content="A function call tracer written in C follows real programs on Linux, in a PC emulated in this tab: each function entered and left, its system calls and signals, nested as they happen." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="ftrace, in your browser" />
+    <meta property="og:description" content="Function call tracing in C, on Linux in an emulated PC." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to the demo</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span class="brand__name">ftrace</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#rules">Rules</a>
+          <a href="#tool">What it shows</a>
+          <a href="#demo">Try it</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quality">Tests</a>
+        </nav>
+        <ul class="topbar__links" aria-label="Elsewhere">
+          <li><a class="subject-link" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-402/Ftrace/Ftrace/ftrace.pdf" target="_blank" rel="noopener noreferrer" aria-label="The Epitech subject: PDF in Studio-17/Epitech-Subjects on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="subject-link__label">Subject</span></a></li>
+          <li><a class="icon-link" href="https://github.com/arthurepitech/ftrace" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/arthur-dossantos-tech/" target="_blank" rel="noopener noreferrer" aria-label="Arthur Dos Santos on LinkedIn (opens in a new tab)" title="Arthur Dos Santos on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="page">
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <p class="eyebrow">Function call tracing, running in your browser</p>
+            <h1 id="hero-title">ftrace</h1>
+            <p class="lede">
+              A running program is functions calling functions: main calls a helper, which calls
+              the C library, which asks the kernel. ftrace shows each function as it is entered
+              and left, with the system calls and signals in between, nested as they happen. It
+              is written in C and follows real programs on Linux, in a PC emulated on this page.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#demo">Try it now</a>
+              <a class="button" href="#tool">What does tracing a function mean?</a>
+            </div>
+            <p class="hero__privacy">Everything runs in this tab: no server runs the programs.</p>
+          </div>
+          <section class="project-card" aria-label="About the project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek2</span></dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd><span class="tag">2024</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">ptrace</span><span class="tag">ELF</span><span class="tag">v86</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">Linux internals</span><span class="tag">Binary formats</span><span class="tag">Testing</span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong>10</strong><span>traces checked against the symbols nm lists</span></li>
+          <li>
+            <strong>4</strong><span>kinds of events</span>
+            <span class="metrics__tags"><span class="tag">functions</span><span class="tag">libraries</span><span class="tag">system calls</span><span class="tag">signals</span></span>
+          </li>
+          <li><strong>2</strong><span>processors: x86-64, and i386 as a bonus, the one of this page</span></li>
+          <li><strong>4.6 MB</strong><span>to download: a PC, Linux and the tool</span></li>
+        </ul>
+
+        <section class="section" id="rules" aria-labelledby="rules-title">
+          <header class="section-head">
+            <p class="section-head__index">01</p>
+            <h2 id="rules-title">The subject's rules</h2>
+            <p>
+              The school's subject says what ftrace must show and which libraries it may use.
+              Here are its rules, and the proof, taken from the compiled program on every push.
+            </p>
+          </header>
+          <div class="rules">
+            <article class="rules__card">
+              <h3>What the subject imposes</h3>
+              <dl class="rules__list">
+                <div>
+                  <dt>Program</dt>
+                  <dd class="rules__tags"><span class="tag">ftrace</span></dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd class="rules__tags"><span class="tag">C</span></dd>
+                </div>
+                <div>
+                  <dt>Makefile</dt>
+                  <dd class="rules__tags"><span class="tag">all</span><span class="tag">re</span><span class="tag">clean</span><span class="tag">fclean</span></dd>
+                </div>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>Runs a program and lists each function entered, with its name and address, and left; the system calls; the signals received; the functions of the shared libraries. Without a symbol, a description such as <code>func_0x8765FDE0@a.out</code>.</dd>
+                </div>
+                <div>
+                  <dt>System</dt>
+                  <dd class="rules__tags"><span class="tag">Linux</span><span class="tag">x86-64</span></dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>A message on the error output, then exit status 84 (0 when all went well).</dd>
+                </div>
+                <div>
+                  <dt>Bonuses</dt>
+                  <dd>Source of the functions, unmangled names, decoded CALL addresses, 32-bit programs, other processors and systems, programs it signals, a call graph, kept in a <code>bonus/</code> directory. This delivery has 32-bit programs there: <code>bonus/Makefile</code> builds <code>bonus/ftrace</code>.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="rules__card">
+              <h3>Allowed libraries</h3>
+              <blockquote class="rules__quote">
+                <p>The following libraries are allowed: libc, libelf, libm.</p>
+              </blockquote>
+              <p>ftrace reads the symbol tables of the program and of its libraries with its own ELF reader, without libelf, and follows the program with ptrace, one instruction at a time. The check accepts only these libraries, and the functions they provide:</p>
+              <div id="subject-libraries"></div>
+              <p class="rules__card-note">
+                The list is kept in <code>subject/allowed-libraries.txt</code>; CI compares it with what <code>readelf -d</code> and <code>nm -u</code> find in the compiled program.
+              </p>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Checked on every push</h3>
+              <p class="rules__intro">
+                CI builds ftrace and its bonus build for x86-64 Linux with their Makefiles, then
+                lists the libraries and functions they import.
+              </p>
+              <div id="subject-check"><p class="check__pending">Reading the recording of the check…</p></div>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>What it is compared with</h3>
+              <ul class="rules__differences">
+                <li>There is no standard ftrace to compare with: the subject sets the format. The tests check every name and address against what <code>nm</code> lists for the program, and that every Leaving closes the right Entering.</li>
+                <li>Errors exit with 84, and <code>--help</code> prints the usage line of the subject. The tests expect both.</li>
+                <li>This page runs the bonus build, compiled for i386 with musl: the PC emulated here is 32-bit, and 32-bit programs are a bonus of the subject. The check above is on the native x86-64 programs.</li>
+                <li>The call tree next to the terminal is drawn by this page from ftrace's lines. ftrace prints none: a call graph is a bonus of the subject.</li>
+              </ul>
+              <div class="rules__source">
+                <a class="button" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-402/Ftrace/Ftrace/ftrace.pdf" target="_blank" rel="noopener noreferrer">Read the subject</a>
+                <p>The public copy is edition 2.0. The project followed edition 3: same rules.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="tool" aria-labelledby="tool-title">
+          <header class="section-head">
+            <p class="section-head__index">02</p>
+            <h2 id="tool-title">What ftrace shows</h2>
+            <p>
+              Tracing a function means noting the moment the program enters it and the moment it
+              leaves. Read in order, the lines tell what the program did, and which function did
+              each system call.
+            </p>
+          </header>
+          <div class="tools">
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">calls</code>
+                <h3>Functions, nested</h3>
+              </header>
+              <p>
+                Each call instruction enters a function, named from the program's symbol table;
+                its ret instruction leaves it. On this page, deeper calls are indented. Below,
+                the C library's write goes through __syscall_cp to __kernel_vsyscall, the code
+                the kernel provides, which makes the call.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: ftrace of the subject's example"><code><span class="t-prompt">$</span> ./ftrace ./putstr
+<span class="t-dim">...</span>
+<span class="t-enter">Entering function</span> <span class="t-function">main</span> at <span class="t-number">0x80491cc</span>
+<span class="t-enter">Entering function</span> <span class="t-function">my_putstr</span> at <span class="t-number">0x804919b</span>
+<span class="t-enter">Entering function</span> <span class="t-function">my_putchar</span> at <span class="t-number">0x8049179</span>
+<span class="t-enter">Entering function</span> <span class="t-function">write</span> at <span class="t-number">0x804946f</span>
+<span class="t-enter">Entering function</span> <span class="t-function">__syscall_cp</span> at <span class="t-number">0x8049800</span>
+<span class="t-enter">Entering function</span> <span class="t-function">__kernel_vsyscall</span> at <span class="t-number">0xb7f1a53c</span>
+<span class="t-dim">Syscall</span> <span class="t-call">write</span> (0x1, 0xbf84af7c, 0x1) = 0x1
+<span class="t-leave">Leaving function</span> <span class="t-function">__kernel_vsyscall</span>
+<span class="t-leave">Leaving function</span> <span class="t-function">__syscall_cp</span>
+<span class="t-leave">Leaving function</span> <span class="t-function">write</span>
+<span class="t-leave">Leaving function</span> <span class="t-function">my_putchar</span>
+<span class="t-dim">...</span></code></pre>
+              <ul class="key" aria-label="Parts of the trace">
+                <li><span class="t-enter">Entering</span> call</li>
+                <li><span class="t-leave">Leaving</span> return</li>
+                <li><span class="t-call">Syscall</span> kernel</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>Used for</h4>
+                <ul class="tags">
+                  <li class="tag">Understanding code</li>
+                  <li class="tag">Call graphs</li>
+                  <li class="tag">Crash context</li>
+                </ul>
+              </div>
+            </article>
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">libraries</code>
+                <h3>Into the C library, and without symbols</h3>
+              </header>
+              <p>
+                A call to printf goes through a small stub (the PLT) before it reaches the C
+                library: ftrace follows it there and names it after what the program asked for.
+                A function without a symbol is named after its address and file, as the subject
+                asks.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: names of functions in libraries and without symbols"><code><span class="t-prompt">$</span> ./ftrace ./libcalls
+<span class="t-enter">Entering function</span> <span class="t-function">printf</span> at <span class="t-number">0xb7f95a40</span>
+<span class="t-prompt">$</span> ./ftrace ./putstr_stripped
+<span class="t-enter">Entering function</span> <span class="t-function">func_0x8049179@putstr_stripped</span> at <span class="t-number">0x8049179</span>
+<span class="t-prompt">$</span> ./ftrace ./handler
+<span class="t-signal">Received signal SIGUSR1</span>
+<span class="t-enter">Entering function</span> <span class="t-function">on_signal</span> at <span class="t-number">0x8049179</span></code></pre>
+              <ul class="key" aria-label="Sources of names">
+                <li><code>.symtab</code> the program</li>
+                <li><code>.dynsym</code> libraries</li>
+                <li><code>func_0x</code> no symbol</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>How it works</h4>
+                <ul class="tags">
+                  <li class="tag">ptrace</li>
+                  <li class="tag">ELF symbols</li>
+                  <li class="tag">/proc/PID/maps</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="demo" aria-labelledby="demo-title">
+          <header class="section-head">
+            <p class="section-head__index">03</p>
+            <h2 id="demo-title">Try it</h2>
+            <p>
+              This tab runs a whole PC: an x86 processor emulated by v86, Linux 6.1 on it, and
+              ftrace with small sample programs. The PC is 32-bit, so it runs the bonus build,
+              which traces 32-bit programs. Start with the steps, then trace the samples or type
+              your own commands.
+            </p>
+          </header>
+          <div id="app" class="workspace" aria-busy="true">
+            <p class="loading">Loading the demo…</p>
+          </div>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <p class="section-head__index">04</p>
+            <h2 id="arch-title">Architecture</h2>
+            <p>
+              The program runs one instruction at a time under ptrace. Before each one, ftrace
+              notes whether it is a call, a return, a jump or a system call, and reports what it
+              did once it ran.
+            </p>
+          </header>
+          <ol class="arch">
+            <li class="arch__col">
+              <h3 class="arch__label">Tracing</h3>
+              <div class="arch__box arch__box--accent"><strong>ftrace</strong><span>Single-steps the program from its execve, instruction by instruction.</span></div>
+              <div class="arch__box"><strong>calls, frames</strong><span>A ret leaves every function entered at or below its stack pointer: the output always nests.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Names</h3>
+              <div class="arch__box"><strong>modules</strong><span>The files mapped in the process, read from /proc/PID/maps, and the vDSO from memory.</span></div>
+              <div class="arch__box"><strong>symbols</strong><span>.symtab, else .dynsym; PLT stubs named after their relocation. The ELF reader comes from the nm-objdump project.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Builds</h3>
+              <div class="arch__box"><strong>ftrace</strong><span>The mandatory tool, for x86-64. Also built with AddressSanitizer and UBSan for the tests.</span></div>
+              <div class="arch__box"><strong>bonus/ftrace</strong><span>The bonus build, which also traces 32-bit programs. This page runs it, built for i386 with musl.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">This page</h3>
+              <div class="arch__box"><strong>v86</strong><span>An x86 PC compiled to WebAssembly, with a small patch so that it can single-step, as ptrace needs.</span></div>
+              <div class="arch__box"><strong>Explanations</strong><span>Reads the trace back: nesting, callers, the function of each system call.</span></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <p class="section-head__index">05</p>
+            <h2 id="quality-title">Checked against the binaries</h2>
+            <p>Every layer has its own tests, and the continuous integration runs them all on each push.</p>
+          </header>
+          <ul class="quality">
+            <li class="quality__item"><strong>10</strong><h3>Trace checks</h3><p>Every function name and address compared with nm, every Leaving closing the right Entering, the expected calls in order.</p></li>
+            <li class="quality__item"><strong>54</strong><h3>C unit tests</h3><p>Criterion, for both builds: call and return decoding, the frame stack, maps parsing, the checks of the ELF header, symbols and PLT stubs of real binaries.</p></li>
+            <li class="quality__item"><strong>5</strong><h3>Golden cases</h3><p>A program without libc whose whole trace is the same on every machine, and the command line, errors included.</p></li>
+            <li class="quality__item"><strong>79</strong><h3>Web tests</h3><p>53 Vitest tests for the parsers, the protocol, the subject record and the third-party list; 26 Playwright tests drive the page on desktop and on a phone, down to a 360 px screen.</p></li>
+          </ul>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <header class="section-head">
+            <p class="section-head__index">06</p>
+            <h2 id="notes-title">Design notes</h2>
+            <p>Three choices that shape the project.</p>
+          </header>
+          <div class="notes">
+            <article>
+              <h3>The stack pointer decides</h3>
+              <p>
+                A function is left when a ret pops the return address its call pushed. Comparing
+                stack pointers, not names, keeps the output nested even across longjmp, tail
+                calls and signal handlers.
+              </p>
+            </article>
+            <article>
+              <h3>Following the PLT</h3>
+              <p>
+                A library call first lands in a stub, then the dynamic linker. ftrace waits for the
+                jump that leaves the PLT with the stack as the call left it, and names the
+                function after what the program asked for.
+              </p>
+            </article>
+            <article>
+              <h3>A real kernel, honestly</h3>
+              <p>
+                ptrace needs a real kernel. Here it is Linux in v86, which emulates a 32-bit PC, so
+                the page runs the bonus build, compiled for i386. v86 did not support the trap flag
+                that single-stepping relies on: a small patch adds it.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Epitech project (2024). Designed and built by Arthur Dos Santos.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+          <a href="./third-party.html">Third-party software</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

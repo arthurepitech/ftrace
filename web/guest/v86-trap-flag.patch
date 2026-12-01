@@ -1,0 +1,61 @@
+--- a/src/rust/cpu/cpu.rs
++++ b/src/rust/cpu/cpu.rs
+@@ -801,6 +801,7 @@
+     is_software_int: bool,
+     error_code: Option<i32>,
+ ) {
++    interrupts_delivered = interrupts_delivered.wrapping_add(1);
+     if *protected_mode {
+         if vm86_mode() && *cr.offset(4) & CR4_VME != 0 {
+             panic!("Unimplemented: VME");
+@@ -3131,9 +3132,38 @@
+ pub unsafe fn run_instruction(opcode: i32) { gen::interpreter::run(opcode as u32) }
+ pub unsafe fn run_instruction0f_16(opcode: i32) { gen::interpreter0f::run(opcode as u32) }
+ pub unsafe fn run_instruction0f_32(opcode: i32) { gen::interpreter0f::run(opcode as u32 | 0x100) }
++
++/// Counts the interrupts and exceptions delivered, so that single-stepping can
++/// tell whether an instruction completed or transferred control through the IDT.
++static mut interrupts_delivered: u32 = 0;
+ 
++const DR6_BS: i32 = 1 << 14;
++
++/// The trap flag: one instruction runs in the interpreter, then a debug
++/// exception (#DB, DR6.BS set) is raised, unless the instruction itself raised
++/// an exception or an interrupt (INT n, a fault), which clears TF on entry.
++/// An instruction that sets TF (POPF, IRET) does not trap: TF must be set
++/// before it runs, as on real hardware.
++unsafe fn cycle_single_step() {
++    *previous_ip = *instruction_pointer;
++    let phys_addr = return_on_pagefault!(get_phys_eip());
++    let delivered_before = interrupts_delivered;
++    let opcode = *memory::mem8.offset(phys_addr as isize) as i32;
++    *instruction_pointer += 1;
++    run_instruction(opcode | (*is_32 as i32) << 8);
++    *instruction_counter += 1;
++    if interrupts_delivered == delivered_before {
++        *dreg.offset(6) |= DR6_BS;
++        call_interrupt_vector(CPU_EXCEPTION_DB, false, None);
++    }
++}
++
+ pub unsafe fn cycle_internal() {
+     profiler::stat_increment(stat::CYCLE_INTERNAL);
++    if *flags & FLAG_TRAP != 0 {
++        cycle_single_step();
++        return;
++    }
+     let mut jit_entry = None;
+     let initial_eip = *instruction_pointer;
+     let initial_state_flags = *state_flags;
+@@ -4503,11 +4533,6 @@
+     }
+     *flags = (new_flags ^ (*flags ^ new_flags) & dont_update) & clear | FLAGS_DEFAULT;
+     *flags_changed = 0;
+-
+-    if *flags & FLAG_TRAP != 0 {
+-        dbg_log!("Not supported: trap flag");
+-    }
+-    *flags &= !FLAG_TRAP;
+ }
+ 
+ #[no_mangle]

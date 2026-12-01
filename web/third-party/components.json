@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Linux",
+    "part": "The kernel of the emulated PC (guest/bzImage), built from tinyconfig and guest/kernel.config",
+    "version": "6.1.193",
+    "licence": "GPL-2.0-only WITH Linux-syscall-note",
+    "url": "https://kernel.org",
+    "text": "linux.txt",
+    "shippedWith": "public/guest/bzImage",
+    "pinnedIn": {
+      "file": "guest/sources.txt",
+      "pattern": "linux-([0-9.]+)\\.tar"
+    }
+  },
+  {
+    "name": "BusyBox",
+    "part": "The shell and the commands of the emulated PC, in guest/initrd.img (defconfig without tc, static)",
+    "version": "1.36.1",
+    "licence": "GPL-2.0-only",
+    "url": "https://busybox.net",
+    "text": "busybox.txt",
+    "shippedWith": "public/guest/initrd.img",
+    "pinnedIn": {
+      "file": "guest/sources.txt",
+      "pattern": "busybox-([0-9.]+)\\.tar"
+    }
+  },
+  {
+    "name": "musl libc",
+    "part": "The C library of every program in guest/initrd.img, ftrace and the samples included",
+    "version": "1.2.5",
+    "licence": "MIT",
+    "url": "https://musl.libc.org",
+    "text": "musl.txt",
+    "shippedWith": "public/guest/initrd.img",
+    "pinnedIn": {
+      "file": "guest/sources.txt",
+      "pattern": "musl-([0-9.]+)\\.tar"
+    }
+  },
+  {
+    "name": "v86 WebAssembly core",
+    "part": "The x86 PC emulator compiled to WebAssembly (guest/v86.wasm), with guest/v86-trap-flag.patch for single-stepping",
+    "version": "9457e7a",
+    "licence": "BSD-2-Clause",
+    "url": "https://github.com/copy/v86",
+    "text": "v86.txt",
+    "shippedWith": "public/guest/v86.wasm",
+    "pinnedIn": {
+      "file": "guest/build-v86.sh",
+      "pattern": "commit=([0-9a-f]{7})"
+    }
+  },
+  {
+    "name": "Berkeley SoftFloat",
+    "part": "Floating-point arithmetic, compiled into v86's WebAssembly",
+    "version": "Release 3e",
+    "licence": "BSD-3-Clause",
+    "url": "https://github.com/ucb-bar/berkeley-softfloat-3",
+    "text": "softfloat.txt",
+    "shippedWith": "public/guest/v86.wasm"
+  },
+  {
+    "name": "Zstandard decompressor",
+    "part": "zstd's decompressor, compiled into v86's WebAssembly",
+    "version": "1.4.5",
+    "licence": "BSD-3-Clause",
+    "url": "https://github.com/facebook/zstd",
+    "text": "zstd.txt",
+    "shippedWith": "public/guest/v86.wasm"
+  },
+  {
+    "name": "SeaBIOS",
+    "part": "The BIOS (guest/seabios.bin) and VGA BIOS (guest/vgabios.bin) of the emulated PC, as v86 builds them from SeaBIOS with its bios/seabios.config",
+    "version": "1.16.2",
+    "licence": "LGPL-3.0-only",
+    "url": "https://www.seabios.org",
+    "text": "seabios.txt",
+    "shippedWith": "public/guest/seabios.bin",
+    "pinnedIn": {
+      "file": "guest/sources.txt",
+      "pattern": "seabios-([0-9.]+)\\.tar"
+    }
+  },
+  {
+    "name": "QEMU floppy controller",
+    "part": "The floppy controller of v86's JavaScript (the npm package v86), ported from QEMU",
+    "version": "in v86",
+    "licence": "MIT",
+    "url": "https://github.com/copy/v86",
+    "text": "v86-floppy.txt",
+    "shippedWith": "node_modules/v86/"
+  }
+]

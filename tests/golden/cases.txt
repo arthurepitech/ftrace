@@ -1,0 +1,6 @@
+# name|arguments of ftrace, run from tests/fixtures/bin with an empty environment
+nolibc|./nolibc
+usage|--help
+no_command|
+missing_command|./does_not_exist
+bad_option|-x ./nolibc
