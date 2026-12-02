@@ -2,16 +2,24 @@
 ** EPITECH PROJECT, 2024
 ** ftrace
 ** File description:
-** main
+** Entry point
 */
 
-#include "../include/my_ftrace.h"
+#include <unistd.h>
+#include "ftrace.h"
+#include "options.h"
 
-int main(int ac, char **av)
+int main(int argc, char **argv)
 {
-    if (ac != 2) {
-        printf("Usage: ./ftrace [command]\n");
+    options_t options;
+
+    switch (options_parse(argc, argv, &options)) {
+    case OPTIONS_HELP:
+        options_usage(STDOUT_FILENO);
+        return 0;
+    case OPTIONS_ERROR:
         return 84;
+    default:
+        return ftrace_run(&options);
     }
-    return ftrace(av[1], av);
 }

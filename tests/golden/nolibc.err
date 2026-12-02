@@ -1,0 +1,25 @@
+Syscall execve (ARGS) = 0
+Entering function count_down at 0x40105b
+Entering function print_char at 0x401030
+Entering function sys3 at 0x401000
+Syscall write (0x1, STACK, 0x1) = 0x1
+Leaving function sys3
+Leaving function print_char
+Entering function count_down at 0x40105b
+Entering function print_char at 0x401030
+Entering function sys3 at 0x401000
+Syscall write (0x1, STACK, 0x1) = 0x1
+Leaving function sys3
+Leaving function print_char
+Entering function count_down at 0x40105b
+Leaving function count_down
+Leaving function count_down
+Leaving function count_down
+Entering function print_char at 0x401030
+Entering function sys3 at 0x401000
+Syscall write (0x1, STACK, 0x1) = 0x1
+Leaving function sys3
+Leaving function print_char
+Entering function sys3 at 0x401000
+Syscall exit_group (0x2) = ?
++++ exited with 2 +++

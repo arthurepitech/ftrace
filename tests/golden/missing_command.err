@@ -1,0 +1,1 @@
+./ftrace: Can't stat './does_not_exist': No such file or directory
